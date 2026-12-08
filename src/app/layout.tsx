@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { Manrope, Unbounded } from "next/font/google";
+
+import { PRODUCT } from "@/lib/product";
+
+import "./globals.css";
+
+const sans = Manrope({
+  variable: "--font-sans",
+  subsets: ["latin", "cyrillic"],
+});
+
+const display = Unbounded({
+  variable: "--font-display",
+  subsets: ["latin", "cyrillic"],
+});
+
+export const metadata: Metadata = {
+  title: `${PRODUCT.name} — цена услуги за 2 минуты`,
+  description:
+    "Калькулятор цены услуги с налогами и простоем. Оплата через Робокассу, мгновенная выдача PDF.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="ru" className={`${sans.variable} ${display.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col font-sans">{children}</body>
+    </html>
+  );
+}
