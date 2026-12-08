@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb } from "pdf-lib";
 
 import type { AccessPayload } from "@/lib/access-token";
@@ -9,6 +10,7 @@ import { calculatePricing } from "@/lib/pricing";
 export async function buildPricePdf(payload: AccessPayload): Promise<Uint8Array> {
   const result = calculatePricing(payload.input);
   const pdf = await PDFDocument.create();
+  pdf.registerFontkit(fontkit);
   const page = pdf.addPage([595, 842]);
 
   const fontBytes = await readFile(
