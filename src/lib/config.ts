@@ -1,4 +1,8 @@
+import { randomBytes } from "node:crypto";
+
 export { PRODUCT } from "@/lib/product";
+
+const runtimeAccessSecret = randomBytes(32).toString("base64url");
 
 export function getRobokassaConfig() {
   const merchantLogin = process.env.ROBOKASSA_MERCHANT_LOGIN?.trim() || "";
@@ -25,7 +29,7 @@ export function getAccessSecret(): string {
   return (
     process.env.ACCESS_TOKEN_SECRET?.trim() ||
     process.env.ROBOKASSA_PASSWORD1?.trim() ||
-    "dev-only-access-secret-change-me"
+    runtimeAccessSecret
   );
 }
 

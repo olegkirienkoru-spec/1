@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -10,9 +12,9 @@ export default function FailPage() {
         Можно вернуться и попробовать снова — расчёт на сайте сохранится, пока вы не обновите
         страницу.
       </p>
-      <a href="/" className={cn(buttonVariants({ size: "lg" }), "w-fit")}>
+      <Link href="/" className={cn(buttonVariants({ size: "lg" }), "w-fit")}>
         Вернуться к калькулятору
-      </a>
+      </Link>
     </main>
   );
 }

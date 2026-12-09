@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -78,9 +79,9 @@ export function SuccessClient({
     return (
       <div className="space-y-4">
         <p className="text-red-300">{error || "Доступ не открыт"}</p>
-        <a href="/" className={cn(buttonVariants({ variant: "secondary" }))}>
+        <Link href="/" className={cn(buttonVariants({ variant: "secondary" }))}>
           Вернуться к калькулятору
-        </a>
+        </Link>
       </div>
     );
   }
@@ -134,9 +135,9 @@ export function SuccessClient({
         >
           Скачать PDF
         </a>
-        <a href="/" className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}>
+        <Link href="/" className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}>
           Новый расчёт
-        </a>
+        </Link>
       </div>
     </div>
   );
