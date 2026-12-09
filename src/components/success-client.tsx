@@ -146,9 +146,43 @@ export function SuccessClient({
         ))}
       </div>
 
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+        <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">Почему так</p>
+        <div className="mt-3 grid gap-2">
+          {result.rationale.map((item) => (
+            <p key={item} className="text-sm leading-6 text-[var(--muted-copy)]">
+              {item}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+        <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">Рынок: {result.market.title}</p>
+        <div className="mt-3 grid gap-2">
+          {result.market.notes.map((item) => (
+            <p key={item} className="text-sm leading-6 text-[var(--muted-copy)]">
+              {item}
+            </p>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-2">
+          {result.market.checklist.map((item) => (
+            <div key={item} className="rounded-xl border border-[var(--border)] bg-white/35 px-3 py-2 text-sm">
+              {item}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="rounded-2xl border border-[var(--accent-bright)]/25 bg-[var(--panel)] p-5">
         <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">Текст для клиента</p>
-        <p className="mt-2 text-lg leading-relaxed">{result.storyCaption}</p>
+        <p className="mt-2 text-lg leading-relaxed">{result.clientMessage}</p>
+      </div>
+
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+        <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">Если говорят дорого</p>
+        <p className="mt-2 text-sm leading-6 text-[var(--muted-copy)]">{result.objectionReply}</p>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">

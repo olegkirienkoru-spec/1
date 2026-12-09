@@ -22,6 +22,7 @@ type Field = {
 
 const fields: Field[] = [
   { key: "serviceName", label: "Какая услуга", hint: "Например: консультация, маникюр, урок", type: "text" },
+  { key: "location", label: "Город или регион", hint: "Например: Казань, Краснодарский край, Россия", type: "text" },
   { key: "monthlyIncome", label: "Сколько хотите зарабатывать в месяц", step: "1000" },
   { key: "workDaysPerMonth", label: "Рабочих дней в месяц", step: "1" },
   { key: "hoursPerDay", label: "Часов в день на клиентов", step: "0.5" },
@@ -31,6 +32,7 @@ const fields: Field[] = [
 ];
 
 const assumptions = [
+  "город",
   "доход в месяц",
   "рабочие часы",
   "налоги",
@@ -40,9 +42,10 @@ const assumptions = [
 
 const paidDeliverables = [
   "цена за услугу в трёх вариантах",
-  "откуда взялась сумма",
+  "почему получилась такая сумма",
+  "как сравнить цену с рынком",
   "короткий текст для клиента",
-  "PDF, чтобы не пересчитывать заново",
+  "PDF с полным расчётом",
 ];
 
 function money(value: number) {
@@ -60,7 +63,7 @@ export function CalculatorApp() {
 
   function updateField(key: keyof CalculatorInput, raw: string) {
     setInput((prev) => {
-      if (key === "serviceName") return { ...prev, serviceName: raw };
+      if (key === "serviceName" || key === "location") return { ...prev, [key]: raw };
       const num = Number(raw.replace(",", "."));
       return { ...prev, [key]: Number.isFinite(num) ? num : prev[key] };
     });
@@ -124,7 +127,7 @@ export function CalculatorApp() {
         </div>
         <div className="max-w-xl space-y-5 lg:pb-2">
           <p className="text-lg leading-8 text-[var(--muted-copy)]">
-            Берём вашу цель на месяц, рабочие часы, налоги, отмены и длительность услуги.
+            Берём город, цель на месяц, рабочие часы, налоги, отмены и длительность услуги.
             На выходе — ставка за час и цена за одну работу.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -214,7 +217,7 @@ export function CalculatorApp() {
               <div>
                 <p className="font-medium">Полный расчёт</p>
                 <p className="text-sm text-[var(--muted-copy)]">
-                  Тестовая Робокасса откроется без списания денег.
+                  Цены, текст для клиента, рынок и PDF.
                 </p>
               </div>
               <Button

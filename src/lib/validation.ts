@@ -8,6 +8,7 @@ export const calculatorInputSchema = z.object({
   downtimePercent: z.coerce.number().min(0).max(90),
   serviceMinutes: z.coerce.number().min(15).max(24 * 60),
   serviceName: z.string().trim().min(1).max(80),
+  location: z.string().trim().max(80).optional(),
 });
 
 export const checkoutSchema = z.object({
