@@ -4,10 +4,8 @@ export function getRobokassaConfig() {
   const merchantLogin = process.env.ROBOKASSA_MERCHANT_LOGIN?.trim() || "";
   const password1 = process.env.ROBOKASSA_PASSWORD1?.trim() || "";
   const password2 = process.env.ROBOKASSA_PASSWORD2?.trim() || "";
-  const isTest =
-    process.env.ROBOKASSA_IS_TEST === "1" ||
-    process.env.ROBOKASSA_IS_TEST === "true" ||
-    !merchantLogin;
+  const testFlag = process.env.ROBOKASSA_IS_TEST?.trim().toLowerCase();
+  const isTest = testFlag ? !["0", "false", "no", "off"].includes(testFlag) : true;
 
   const configured = Boolean(merchantLogin && password1 && password2);
 

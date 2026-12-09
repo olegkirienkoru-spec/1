@@ -214,7 +214,7 @@ export function CalculatorApp() {
               <div>
                 <p className="font-medium">Полный расчёт</p>
                 <p className="text-sm text-[var(--muted-copy)]">
-                  Цены за услугу, текст для клиента и PDF.
+                  Тестовая Робокасса откроется без списания денег.
                 </p>
               </div>
               <Button
