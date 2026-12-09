@@ -19,7 +19,7 @@ const display = Lora({
 export const metadata: Metadata = {
   title: `${PRODUCT.name} — посчитать цену услуги`,
   description:
-    "Введите доход, рабочее время, налоги и длительность услуги. Получите ставку за час и PDF с ценами за услугу.",
+    "Бесплатно — ставка за час. После оплаты: три цены, ориентир по городу, текст клиенту и PDF.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

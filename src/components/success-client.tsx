@@ -132,15 +132,27 @@ export function SuccessClient({
         {result.tiers.map((tier) => (
           <div
             key={tier.id}
-            className="flex flex-col gap-1 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+            className="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5 py-4"
           >
-            <div>
-              <p className="font-medium">{tier.label}</p>
-              <p className="text-sm text-[var(--muted-copy)]">{tier.blurb}</p>
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-medium">{tier.label}</p>
+                <p className="text-sm text-[var(--muted-copy)]">{tier.blurb}</p>
+              </div>
+              <div className="text-left sm:text-right">
+                <p className="font-[family-name:var(--font-display)] text-2xl">{money(tier.service)}</p>
+                <p className="text-sm text-[var(--muted-copy)]">{money(tier.hourly)} / час</p>
+              </div>
             </div>
-            <div className="text-left sm:text-right">
-              <p className="font-[family-name:var(--font-display)] text-2xl">{money(tier.service)}</p>
-              <p className="text-sm text-[var(--muted-copy)]">{money(tier.hourly)} / час</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {tier.includes.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-[var(--border)] bg-white/30 px-3 py-1 text-xs text-[var(--muted-copy)]"
+                >
+                  {item}
+                </span>
+              ))}
             </div>
           </div>
         ))}
@@ -155,10 +167,28 @@ export function SuccessClient({
             </p>
           ))}
         </div>
+        <div className="mt-4 border-t border-[var(--border)] pt-4">
+          <p className="text-sm font-medium">В цену уже заложено</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {result.packageIncludes.map((item) => (
+              <span key={item} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
-        <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">Рынок: {result.market.title}</p>
+        <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">
+          Рынок: {result.market.title} · {result.market.niche}
+        </p>
+        <p className="mt-3 font-[family-name:var(--font-display)] text-3xl">
+          {money(result.market.low)} – {money(result.market.high)}
+        </p>
+        <p className="mt-1 text-sm text-[var(--muted-copy)]">
+          середина {money(result.market.mid)} · ваша рабочая цена {result.market.position}
+        </p>
         <div className="mt-3 grid gap-2">
           {result.market.notes.map((item) => (
             <p key={item} className="text-sm leading-6 text-[var(--muted-copy)]">
@@ -173,6 +203,7 @@ export function SuccessClient({
             </div>
           ))}
         </div>
+        <p className="mt-4 text-xs leading-5 text-[var(--muted-copy)]">{result.market.disclaimer}</p>
       </div>
 
       <div className="rounded-2xl border border-[var(--accent-bright)]/25 bg-[var(--panel)] p-5">
@@ -183,6 +214,12 @@ export function SuccessClient({
       <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
         <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">Если говорят дорого</p>
         <p className="mt-2 text-sm leading-6 text-[var(--muted-copy)]">{result.objectionReply}</p>
+      </div>
+
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+        <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">Если брать нижнюю цену</p>
+        <p className="mt-2 font-[family-name:var(--font-display)] text-3xl">{money(result.monthlyGap.amount)}</p>
+        <p className="mt-2 text-sm leading-6 text-[var(--muted-copy)]">{result.monthlyGap.note}</p>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">

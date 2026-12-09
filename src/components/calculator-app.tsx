@@ -41,11 +41,12 @@ const assumptions = [
 ];
 
 const paidDeliverables = [
-  "цена за услугу в трёх вариантах",
-  "почему получилась такая сумма",
-  "как сравнить цену с рынком",
-  "короткий текст для клиента",
-  "PDF с полным расчётом",
+  "три цены и что входит в каждую",
+  "почему сумма именно такая",
+  "ориентир по городу / региону / России",
+  "текст клиенту и ответ на «дорого»",
+  "сколько теряете при нижней цене",
+  "PDF со всем расчётом",
 ];
 
 function money(value: number) {
@@ -127,8 +128,8 @@ export function CalculatorApp() {
         </div>
         <div className="max-w-xl space-y-5 lg:pb-2">
           <p className="text-lg leading-8 text-[var(--muted-copy)]">
-            Берём город, цель на месяц, рабочие часы, налоги, отмены и длительность услуги.
-            На выходе — ставка за час и цена за одну работу.
+            Бесплатно покажем ставку за час. После оплаты — цена за услугу, аргументы для клиента
+            и ориентир по городу, региону или России.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
@@ -183,10 +184,10 @@ export function CalculatorApp() {
                   id={field.key}
                   type={field.type || "number"}
                   step={field.step}
-                  value={String(input[field.key])}
+                  value={String(input[field.key] ?? "")}
                   onChange={(e) => updateField(field.key, e.target.value)}
                   className="h-12 rounded-xl border-[#d8d0fa] bg-white/70 px-3 text-base text-[#1f2148] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] placeholder:text-[#746d96] md:text-sm"
-                  required
+                  required={field.key !== "location"}
                 />
                 {field.hint ? (
                   <p className="text-sm leading-5 text-[var(--muted-copy)]">{field.hint}</p>
@@ -217,7 +218,7 @@ export function CalculatorApp() {
               <div>
                 <p className="font-medium">Полный расчёт</p>
                 <p className="text-sm text-[var(--muted-copy)]">
-                  Цены, текст для клиента, рынок и PDF.
+                  Три цены, рынок, текст клиенту и PDF.
                 </p>
               </div>
               <Button
@@ -259,9 +260,12 @@ export function CalculatorApp() {
 
               <div className="mt-8 rounded-2xl border border-[#d7c9f8] bg-[#fff6fc]/76 p-4 text-[#1f2148] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_12px_30px_rgba(116,102,232,0.08)]">
                 <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#7466e8]">
-                  Пример формулировки
+                  После оплаты
                 </p>
-                <p className="mt-2 text-sm leading-6 text-[#4f4a6d]">{preview.storyCaption}</p>
+                <p className="mt-2 text-sm leading-6 text-[#4f4a6d]">
+                  Цена за услугу, состав пакета, ориентир по рынку в вашем городе и готовый текст клиенту.
+                  Здесь бесплатно — только ставка за час.
+                </p>
               </div>
             </div>
 

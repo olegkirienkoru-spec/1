@@ -86,6 +86,7 @@ export async function buildPricePdf(payload: AccessPayload): Promise<Uint8Array>
       true,
     );
     draw(tier.blurb, 10, false, muted);
+    drawWrapped(`Входит: ${tier.includes.join(", ")}`, 9.5, false, muted);
     y -= 4;
   }
 
@@ -94,12 +95,20 @@ export async function buildPricePdf(payload: AccessPayload): Promise<Uint8Array>
   for (const item of result.rationale) {
     drawWrapped(item, 10.5, false, muted);
   }
+  drawWrapped(`В цену заложено: ${result.packageIncludes.join(", ")}`, 10.5, false, muted);
 
   y -= 6;
-  draw(`Рынок: ${result.market.title}`, 14, true, accent);
+  draw(`Рынок: ${result.market.title} · ${result.market.niche}`, 14, true, accent);
+  draw(
+    `Ориентир: ${result.market.low.toLocaleString("ru-RU")}–${result.market.high.toLocaleString("ru-RU")} ₽ · середина ${result.market.mid.toLocaleString("ru-RU")} ₽`,
+    11,
+    true,
+  );
+  draw(`Рабочая цена: ${result.market.position}`, 11);
   for (const item of [...result.market.notes, ...result.market.checklist]) {
     drawWrapped(`• ${item}`, 10.5, false, muted);
   }
+  drawWrapped(result.market.disclaimer, 9, false, muted);
 
   y -= 6;
   draw("Текст для клиента", 14, true, accent);
@@ -108,6 +117,10 @@ export async function buildPricePdf(payload: AccessPayload): Promise<Uint8Array>
   y -= 6;
   draw("Если говорят дорого", 14, true, accent);
   drawWrapped(result.objectionReply, 10.5, false, muted);
+
+  y -= 6;
+  draw("Если брать нижнюю цену", 14, true, accent);
+  drawWrapped(result.monthlyGap.note, 10.5, false, muted);
 
   y -= 20;
   draw(`Заказ №${payload.invId} · ${new Date(payload.paidAt).toLocaleString("ru-RU")}`, 9, false, muted);
