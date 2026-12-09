@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Unbounded } from "next/font/google";
+import { Lora, Manrope } from "next/font/google";
 
 import { PRODUCT } from "@/lib/product";
 
@@ -10,9 +10,10 @@ const sans = Manrope({
   subsets: ["latin", "cyrillic"],
 });
 
-const display = Unbounded({
+const display = Lora({
   variable: "--font-display",
   subsets: ["latin", "cyrillic"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {

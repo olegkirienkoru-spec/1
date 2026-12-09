@@ -49,41 +49,41 @@
 }
 
 :root {
-  --background: #fff7ec;
-  --foreground: #2a211b;
-  --card: #fffdf8;
-  --card-foreground: #2a211b;
-  --popover: #fffdf8;
-  --popover-foreground: #2a211b;
-  --primary: #315f43;
+  --background: #f6efe4;
+  --foreground: #241304;
+  --card: #fffaf2;
+  --card-foreground: #241304;
+  --popover: #fffaf2;
+  --popover-foreground: #241304;
+  --primary: #b9564b;
   --primary-foreground: #fffaf2;
-  --secondary: #f0dfc8;
-  --secondary-foreground: #2a211b;
-  --muted: #f4e8d7;
-  --muted-foreground: #65584c;
-  --accent: #f3d4bd;
-  --accent-foreground: #2a211b;
+  --secondary: #eadcc9;
+  --secondary-foreground: #241304;
+  --muted: #efe3d2;
+  --muted-foreground: #745e4c;
+  --accent: #d7eee7;
+  --accent-foreground: #0f3934;
   --destructive: oklch(0.65 0.2 25);
-  --border: rgb(91 67 45 / 16%);
-  --input: rgb(91 67 45 / 18%);
-  --ring: #d88963;
-  --radius: 0.9rem;
-  --panel: #fffdf8d9;
-  --muted-copy: #65584c;
-  --accent-bright: #b86145;
-  --chart-1: #315f43;
-  --chart-2: #d88963;
-  --chart-3: #9c7a46;
-  --chart-4: #d8c0a3;
-  --chart-5: #f2e4d1;
-  --sidebar: #fffdf8;
-  --sidebar-foreground: #2a211b;
-  --sidebar-primary: #315f43;
+  --border: rgb(36 19 4 / 14%);
+  --input: rgb(36 19 4 / 18%);
+  --ring: #b9564b;
+  --radius: 0.75rem;
+  --panel: #fffaf2;
+  --muted-copy: #745e4c;
+  --accent-bright: #007b85;
+  --chart-1: #007b85;
+  --chart-2: #b9564b;
+  --chart-3: #d7a24f;
+  --chart-4: #cbb8a3;
+  --chart-5: #efe3d2;
+  --sidebar: #fffaf2;
+  --sidebar-foreground: #241304;
+  --sidebar-primary: #b9564b;
   --sidebar-primary-foreground: #fffaf2;
-  --sidebar-accent: #f0dfc8;
-  --sidebar-accent-foreground: #2a211b;
-  --sidebar-border: rgb(91 67 45 / 12%);
-  --sidebar-ring: #d88963;
+  --sidebar-accent: #eadcc9;
+  --sidebar-accent-foreground: #241304;
+  --sidebar-border: rgb(36 19 4 / 12%);
+  --sidebar-ring: #b9564b;
 }
 
 @layer base {
@@ -93,9 +93,11 @@
   body {
     @apply bg-background text-foreground;
     background-image:
-      radial-gradient(ellipse 75% 45% at 6% -8%, rgba(216, 137, 99, 0.22), transparent 58%),
-      radial-gradient(ellipse 60% 40% at 92% 4%, rgba(49, 95, 67, 0.18), transparent 54%),
-      linear-gradient(180deg, #fff7ec 0%, #f8ead8 54%, #fffaf2 100%);
+      linear-gradient(rgba(36, 19, 4, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(36, 19, 4, 0.035) 1px, transparent 1px),
+      radial-gradient(ellipse 42% 38% at 85% 4%, rgba(0, 123, 133, 0.12), transparent 55%),
+      radial-gradient(ellipse 38% 30% at 8% 10%, rgba(185, 86, 75, 0.12), transparent 58%);
+    background-size: 32px 32px, 32px 32px, auto, auto;
     background-attachment: fixed;
     min-height: 100vh;
   }
