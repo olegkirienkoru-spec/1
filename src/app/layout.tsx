@@ -16,9 +16,9 @@ const display = Unbounded({
 });
 
 export const metadata: Metadata = {
-  title: `${PRODUCT.name} — цена услуги за 2 минуты`,
+  title: `${PRODUCT.name} — честная цена услуги за 2 минуты`,
   description:
-    "Калькулятор цены услуги с налогами и простоем. Оплата через Робокассу, мгновенная выдача PDF.",
+    "Калькулятор для мастеров и экспертов: считает нижнюю границу цены, учитывает налоги, простой и выдаёт готовый прайс PDF.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
