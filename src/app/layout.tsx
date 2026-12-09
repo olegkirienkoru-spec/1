@@ -17,9 +17,9 @@ const display = Lora({
 });
 
 export const metadata: Metadata = {
-  title: `${PRODUCT.name} — честная цена услуги за 2 минуты`,
+  title: `${PRODUCT.name} — посчитать цену услуги`,
   description:
-    "Калькулятор для мастеров и экспертов: считает нижнюю границу цены, учитывает налоги, простой и выдаёт готовый прайс PDF.",
+    "Введите доход, рабочее время, налоги и длительность услуги. Получите ставку за час и PDF с ценами за услугу.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

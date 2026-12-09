@@ -101,7 +101,7 @@ export function SuccessClient({
   }
 
   if (loading) {
-    return <p className="text-[var(--muted-copy)]">Проверяю оплату и собираю прайс…</p>;
+    return <p className="text-[var(--muted-copy)]">Проверяю оплату…</p>;
   }
 
   if (error || !data || !result) {
@@ -120,7 +120,7 @@ export function SuccessClient({
       <div>
         <p className="text-sm text-[var(--accent-bright)] uppercase tracking-[0.18em]">Готово</p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl sm:text-5xl">
-          Ваш прайс открыт
+          Расчёт открыт
         </h1>
         <p className="mt-3 text-[var(--muted-copy)]">
           Заказ №{data.payload.invId}
@@ -132,7 +132,7 @@ export function SuccessClient({
         {result.tiers.map((tier) => (
           <div
             key={tier.id}
-            className="flex flex-col gap-1 rounded-2xl border border-white/10 bg-black/25 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-1 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <div>
               <p className="font-medium">{tier.label}</p>
@@ -147,7 +147,7 @@ export function SuccessClient({
       </div>
 
       <div className="rounded-2xl border border-[var(--accent-bright)]/25 bg-[var(--panel)] p-5">
-        <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">Для сторис</p>
+        <p className="text-xs uppercase tracking-wide text-[var(--accent-bright)]">Текст для клиента</p>
         <p className="mt-2 text-lg leading-relaxed">{result.storyCaption}</p>
       </div>
 

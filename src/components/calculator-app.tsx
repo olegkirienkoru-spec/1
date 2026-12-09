@@ -31,18 +31,18 @@ const fields: Field[] = [
 ];
 
 const assumptions = [
-  "доход",
-  "часы",
-  "расходы",
-  "простои",
-  "длительность",
+  "доход в месяц",
+  "рабочие часы",
+  "налоги",
+  "отмены",
+  "длина услуги",
 ];
 
 const paidDeliverables = [
-  "три уровня цены: минимум, комфорт, премиум",
-  "короткое объяснение, почему цена обоснована",
-  "текст для сторис или сообщения клиенту",
-  "PDF «Мой прайс» для сохранения",
+  "цена за услугу в трёх вариантах",
+  "откуда взялась сумма",
+  "короткий текст для клиента",
+  "PDF, чтобы не пересчитывать заново",
 ];
 
 function money(value: number) {
@@ -116,25 +116,25 @@ export function CalculatorApp() {
       <section className="grid gap-6 lg:grid-cols-[0.95fr_0.75fr] lg:items-end">
         <div>
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.22em] text-[var(--accent-bright)]">
-            Мини-аудит цены для услуг
+            Черновик прайса за пару минут
           </p>
           <h1 className="max-w-3xl font-[family-name:var(--font-display)] text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
-            Калькулятор цены услуги — без страха «загнуть»
+            Посчитайте цену, которую сможете назвать вслух
           </h1>
         </div>
         <div className="max-w-xl space-y-5 lg:pb-2">
           <p className="text-lg leading-8 text-[var(--muted-copy)]">
-            Введите реальные вводные — доход, часы, налоги, простой и длительность услуги.
-            Калькулятор покажет нижнюю границу цены и соберёт платный прайс-пакет для клиента.
+            Берём вашу цель на месяц, рабочие часы, налоги, отмены и длительность услуги.
+            На выходе — ставка за час и цена за одну работу.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#calculator"
               className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--primary)] px-6 text-base font-medium text-[var(--primary-foreground)] shadow-[0_16px_34px_rgba(185,86,75,0.22)] transition hover:bg-[#a84c42]"
             >
-              Рассчитать цену
+              Посчитать
             </a>
-            <span className="text-sm text-[var(--muted-copy)]">Бесплатно: базовая ставка за час</span>
+            <span className="text-sm text-[var(--muted-copy)]">Бесплатно покажу ставку за час</span>
           </div>
         </div>
       </section>
@@ -153,14 +153,13 @@ export function CalculatorApp() {
           >
             <div className="space-y-2 sm:col-span-2">
               <p className="text-sm font-medium uppercase tracking-[0.18em] text-[var(--accent-bright)]">
-                Ваши вводные
+                Данные для расчёта
               </p>
               <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.02em]">
-                Семь чисел вместо гадания по рынку
+                Введите то, что знаете сейчас
               </h2>
               <p className="max-w-2xl text-sm leading-6 text-[var(--muted-copy)]">
-                Чем честнее данные, тем спокойнее итоговая цена. Все расчёты меняются сразу,
-                без отправки формы.
+                Можно округлять. Если цифры примерные, расчёт всё равно покажет порядок цены.
               </p>
             </div>
 
@@ -213,9 +212,9 @@ export function CalculatorApp() {
 
             <div className="sm:col-span-2 flex flex-col gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="font-medium">Полный прайс-пакет</p>
+                <p className="font-medium">Полный расчёт</p>
                 <p className="text-sm text-[var(--muted-copy)]">
-                  3 цены, объяснение, текст для клиента и PDF.
+                  Цены за услугу, текст для клиента и PDF.
                 </p>
               </div>
               <Button
@@ -224,7 +223,7 @@ export function CalculatorApp() {
                 disabled={pending}
                 className="h-12 min-w-56 rounded-full px-6 text-base shadow-[0_16px_34px_rgba(185,86,75,0.22)]"
               >
-                {pending ? "Открываю оплату…" : `Получить полный прайс · ${PRODUCT.priceRub} ₽`}
+                {pending ? "Открываю оплату…" : `Получить расчёт · ${PRODUCT.priceRub} ₽`}
               </Button>
             </div>
           </form>
@@ -233,11 +232,11 @@ export function CalculatorApp() {
             <div>
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-sm uppercase tracking-[0.18em] text-[#9dd5cf]">Бесплатный расчёт</p>
+                  <p className="text-sm uppercase tracking-[0.18em] text-[#9dd5cf]">Пока бесплатно</p>
                   <p className="mt-3 font-[family-name:var(--font-display)] text-6xl font-semibold tracking-[-0.04em] sm:text-7xl">
                     {money(freeHourly)}
                   </p>
-                  <p className="mt-2 text-lg text-[#d9eee9]">за час — нижняя граница</p>
+                  <p className="mt-2 text-lg text-[#d9eee9]">за час, ниже уже тесно</p>
                 </div>
                 <div className="rounded-full border border-white/15 px-3 py-1 text-sm text-[#d9eee9]">
                   обновляется
@@ -265,7 +264,7 @@ export function CalculatorApp() {
 
             <div className="mt-8 space-y-5">
               <div>
-                <p className="text-sm uppercase tracking-[0.18em] text-[#9dd5cf]">Формула учитывает</p>
+                <p className="text-sm uppercase tracking-[0.18em] text-[#9dd5cf]">В расчёте</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {assumptions.map((item) => (
                     <span key={item} className="rounded-full bg-white/10 px-3 py-1 text-sm text-[#e7f6f2]">
@@ -276,7 +275,7 @@ export function CalculatorApp() {
               </div>
 
               <div className="grid gap-2">
-                <p className="text-sm uppercase tracking-[0.18em] text-[#9dd5cf]">После оплаты</p>
+                <p className="text-sm uppercase tracking-[0.18em] text-[#9dd5cf]">В полной версии</p>
                 {paidDeliverables.map((item, index) => (
                   <div key={item} className="flex items-center gap-3 border-t border-white/14 py-3 text-sm text-[#eef8f5]">
                     <span className="font-[family-name:var(--font-display)] text-xl text-[#f4b39b]">

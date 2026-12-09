@@ -45,9 +45,9 @@ export function calculatePricing(input: CalculatorInput): PricingResult {
   const costPerHour = netNeeded / billableHours;
 
   const multipliers = [
-    { id: "survive" as const, label: "Выжить", factor: 1, blurb: "Минимум, чтобы выйти в ноль по цели" },
-    { id: "comfort" as const, label: "Комфорт", factor: 1.35, blurb: "Нормальная цена с запасом" },
-    { id: "premium" as const, label: "Премиум", factor: 1.8, blurb: "Дорогой сегмент и меньше клиентов" },
+    { id: "survive" as const, label: "Нижняя", factor: 1, blurb: "Дешевле уже не сходится по времени" },
+    { id: "comfort" as const, label: "Рабочая", factor: 1.35, blurb: "С этой цены остаётся запас" },
+    { id: "premium" as const, label: "Смелая", factor: 1.8, blurb: "Для клиентов, которым важен результат, а не скидка" },
   ];
 
   const tiers: PriceTier[] = multipliers.map((tier) => {
@@ -64,7 +64,7 @@ export function calculatePricing(input: CalculatorInput): PricingResult {
 
   const comfort = tiers[1];
   const name = input.serviceName.trim() || "услуга";
-  const storyCaption = `Беру за «${name}» от ${comfort.service.toLocaleString("ru-RU")} ₽ — так сходятся налог, простой и цель по доходу.`;
+  const storyCaption = `Цена за «${name}» — от ${comfort.service.toLocaleString("ru-RU")} ₽. Ниже её съедают налоги, окна между клиентами и время работы.`;
 
   return { billableHours, costPerHour, tiers, storyCaption };
 }

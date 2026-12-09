@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       mode: "unavailable" as const,
       message:
-        "Оплата Робокассой настраивается. После публикации добавьте URL магазина и секреты, затем повторите оплату.",
+        "Оплата пока выключена. Вернитесь позже или напишите владельцу сайта.",
       amount: PRODUCT.priceRub,
     }, { status: 503 });
   }

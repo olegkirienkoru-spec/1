@@ -39,7 +39,7 @@ export async function buildPricePdf(payload: AccessPayload): Promise<Uint8Array>
   };
 
   draw("Прайс-машинист", 22, true, accent);
-  draw("Мой прайс — автоматический расчёт", 12, false, muted);
+  draw("Мой прайс", 12, false, muted);
   y -= 8;
 
   const name = payload.input.serviceName.trim() || "Услуга";
@@ -53,7 +53,7 @@ export async function buildPricePdf(payload: AccessPayload): Promise<Uint8Array>
   draw(`Длительность услуги: ${payload.input.serviceMinutes} мин`, 12);
   y -= 12;
 
-  draw("Рекомендованные цены", 14, true, accent);
+  draw("Три цены", 14, true, accent);
   for (const tier of result.tiers) {
     draw(
       `${tier.label}: ${tier.service.toLocaleString("ru-RU")} ₽ / услуга · ${tier.hourly.toLocaleString("ru-RU")} ₽/час`,
@@ -65,7 +65,7 @@ export async function buildPricePdf(payload: AccessPayload): Promise<Uint8Array>
   }
 
   y -= 8;
-  draw("Текст для сторис / шапки", 14, true, accent);
+  draw("Текст для клиента", 14, true, accent);
   const caption = result.storyCaption;
   const words = caption.split(" ");
   let line = "";
