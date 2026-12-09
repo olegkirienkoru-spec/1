@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { createAccessToken, verifyAccessToken } from "@/lib/access-token";
-import { getRobokassaConfig } from "@/lib/config";
+import { createAccessToken, verifyCheckoutToken, verifyAccessToken } from "@/lib/access-token";
+import { getRobokassaConfig, PRODUCT } from "@/lib/config";
 import { rejectCrossSiteMutation } from "@/lib/csrf";
 import {
   buildSuccessSignature,
@@ -20,15 +20,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
   }
 
-  // Mock / sample path: token already signed by us
-  if (body.token && (body.sample === "1" || body.sample === "true")) {
-    const payload = verifyAccessToken(body.token);
-    if (!payload) {
-      return NextResponse.json({ error: "Токен недействителен" }, { status: 401 });
-    }
-    return NextResponse.json({ token: body.token, sample: true, payload });
-  }
-
   const outSum = String(body.OutSum || "");
   const invId = String(body.InvId || "");
   const signature = String(body.SignatureValue || "");
@@ -43,22 +34,36 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Робокасса не настроена" }, { status: 503 });
   }
 
+  if (Number(outSum) !== PRODUCT.priceRub) {
+    return NextResponse.json({ error: "Сумма оплаты не совпала" }, { status: 400 });
+  }
+
   const expected = buildSuccessSignature({ outSum, invId, shp });
   if (!signaturesMatch(expected, signature)) {
     return NextResponse.json({ error: "Подпись не совпала" }, { status: 400 });
   }
 
   const shpToken = shp.Shp_token || shp.Shp_Token;
-  const draft = shpToken ? verifyAccessToken(shpToken) : null;
+  const draft = shpToken ? verifyCheckoutToken(shpToken, invId) : null;
   if (!draft) {
     return NextResponse.json({ error: "Нет данных расчёта" }, { status: 400 });
   }
 
   const token = createAccessToken({
-    ...draft,
+    input: draft.input,
     invId: Number(invId) || draft.invId,
     paidAt: Date.now(),
   });
+  const access = verifyAccessToken(token);
+  if (!access) {
+    return NextResponse.json({ error: "Не удалось открыть доступ" }, { status: 500 });
+  }
 
-  return NextResponse.json({ token, sample: false, payload: verifyAccessToken(token) });
+  return NextResponse.json({
+    token,
+    payload: {
+      ...access,
+      email: draft.email,
+    },
+  });
 }

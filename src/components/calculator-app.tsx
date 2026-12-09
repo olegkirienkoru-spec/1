@@ -62,12 +62,7 @@ export function CalculatorApp() {
         });
         const data = await res.json();
         if (!res.ok) {
-          setError(data.error || "Не удалось начать оплату");
-          return;
-        }
-
-        if (data.mode === "mock") {
-          window.location.href = data.redirectUrl;
+          setError(data.error || data.message || "Не удалось начать оплату");
           return;
         }
 
@@ -160,7 +155,7 @@ export function CalculatorApp() {
               {pending ? "Открываю оплату…" : `Открыть полный прайс · ${PRODUCT.priceRub} ₽`}
             </Button>
             <p className="text-xs text-[var(--muted-copy)]">
-              Оплата через Робокассу. Пока секреты не заданы — тестовая выдача без списания.
+              Оплата через Робокассу. До настройки магазина платный доступ не выдаётся.
             </p>
           </div>
         </form>

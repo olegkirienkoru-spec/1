@@ -3,6 +3,7 @@ import {
   extractShp,
   signaturesMatch,
 } from "@/lib/robokassa";
+import { getRobokassaConfig, PRODUCT } from "@/lib/config";
 
 async function handle(request: Request): Promise<Response> {
   const url = new URL(request.url);
@@ -29,6 +30,15 @@ async function handle(request: Request): Promise<Response> {
 
   if (!outSum || !invId || !signature) {
     return new Response("bad request", { status: 400 });
+  }
+
+  const config = getRobokassaConfig();
+  if (!config.configured) {
+    return new Response("payment not configured", { status: 503 });
+  }
+
+  if (Number(outSum) !== PRODUCT.priceRub) {
+    return new Response("bad amount", { status: 400 });
   }
 
   const expected = buildResultSignature({ outSum, invId, shp });

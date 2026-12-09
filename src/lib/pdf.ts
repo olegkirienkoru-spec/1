@@ -82,9 +82,6 @@ export async function buildPricePdf(payload: AccessPayload): Promise<Uint8Array>
 
   y -= 20;
   draw(`Заказ №${payload.invId} · ${new Date(payload.paidAt).toLocaleString("ru-RU")}`, 9, false, muted);
-  if (payload.email) {
-    draw(payload.email, 9, false, muted);
-  }
 
   return pdf.save();
 }

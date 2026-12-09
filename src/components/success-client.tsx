@@ -9,11 +9,12 @@ import { cn } from "@/lib/utils";
 
 type UnlockResponse = {
   token: string;
-  sample?: boolean;
   payload: {
     email: string;
     input: CalculatorInput;
     invId: number;
+    paidAt: number;
+    exp: number;
   };
 };
 
@@ -28,6 +29,8 @@ export function SuccessClient({
 }) {
   const [data, setData] = useState<UnlockResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -36,20 +39,15 @@ export function SuccessClient({
       setLoading(true);
       setError(null);
       try {
-        const body =
-          searchParams.token && searchParams.sample
-            ? { token: searchParams.token, sample: "1" }
-            : {
-                OutSum: searchParams.OutSum,
-                InvId: searchParams.InvId,
-                SignatureValue: searchParams.SignatureValue,
-                Shp_token: searchParams.Shp_token,
-              };
-
         const res = await fetch("/api/unlock", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
+          body: JSON.stringify({
+            OutSum: searchParams.OutSum,
+            InvId: searchParams.InvId,
+            SignatureValue: searchParams.SignatureValue,
+            Shp_token: searchParams.Shp_token,
+          }),
         });
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || "Не удалось открыть доступ");
@@ -71,6 +69,37 @@ export function SuccessClient({
     [data],
   );
 
+  async function downloadPdf() {
+    if (!data) return;
+    setDownloading(true);
+    setDownloadError(null);
+    try {
+      const res = await fetch("/api/pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: data.token }),
+      });
+      if (!res.ok) {
+        const json = await res.json().catch(() => null);
+        throw new Error(json?.error || "Не удалось скачать PDF");
+      }
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `price-mashinist-${data.payload.invId}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setDownloadError(e instanceof Error ? e.message : "Не удалось скачать PDF");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   if (loading) {
     return <p className="text-[var(--muted-copy)]">Проверяю оплату и собираю прайс…</p>;
   }
@@ -88,12 +117,6 @@ export function SuccessClient({
 
   return (
     <div className="space-y-8">
-      {data.sample ? (
-        <div className="rounded-xl border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm text-amber-100">
-          Тестовая выдача без Робокассы (sample data). Для боевых платежей задайте секреты магазина.
-        </div>
-      ) : null}
-
       <div>
         <p className="text-sm text-[var(--accent-bright)] uppercase tracking-[0.18em]">Готово</p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl sm:text-5xl">
@@ -129,16 +152,19 @@ export function SuccessClient({
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">
-        <a
-          href={`/api/pdf?token=${encodeURIComponent(data.token)}`}
+        <button
+          type="button"
+          onClick={downloadPdf}
+          disabled={downloading}
           className={cn(buttonVariants({ size: "lg" }))}
         >
-          Скачать PDF
-        </a>
+          {downloading ? "Готовлю PDF…" : "Скачать PDF"}
+        </button>
         <Link href="/" className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}>
           Новый расчёт
         </Link>
       </div>
+      {downloadError ? <p className="text-sm text-red-300">{downloadError}</p> : null}
     </div>
   );
 }
