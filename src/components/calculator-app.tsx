@@ -130,7 +130,7 @@ export function CalculatorApp() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#calculator"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[linear-gradient(90deg,#2bdcff,#8d78ff)] px-6 text-base font-semibold text-[#07101b] shadow-[0_0_34px_rgba(48,217,244,0.35)] transition hover:brightness-110"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[linear-gradient(90deg,#7466e8,#e23b9a)] px-6 text-base font-semibold text-white shadow-[0_18px_36px_rgba(116,102,232,0.22)] transition hover:brightness-105"
             >
               Посчитать
             </a>
@@ -141,7 +141,7 @@ export function CalculatorApp() {
 
       <section
         id="calculator"
-        className="scroll-mt-6 rounded-[1.75rem] border border-[#26304f] bg-[#0f1220]/95 shadow-[0_24px_70px_rgba(0,0,0,0.35),0_0_0_1px_rgba(48,217,244,0.08)] backdrop-blur"
+        className="scroll-mt-6 rounded-[1.75rem] border border-white/55 bg-white/42 shadow-[0_28px_70px_rgba(101,83,166,0.22),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-xl"
       >
         <div className="grid lg:grid-cols-[1.04fr_0.96fr]">
           <form
@@ -163,8 +163,8 @@ export function CalculatorApp() {
               </p>
             </div>
 
-            <div className="sticky top-3 z-10 flex items-center justify-between rounded-2xl border border-[#3b4670] bg-[#090d1c] px-4 py-3 text-[#f7f9ff] shadow-[0_14px_34px_rgba(0,0,0,0.45),0_0_20px_rgba(48,217,244,0.16)] sm:col-span-2 lg:hidden">
-              <span className="text-sm text-[#94a0c3]">Сейчас база</span>
+            <div className="sticky top-3 z-10 flex items-center justify-between rounded-2xl border border-white/60 bg-white/80 px-4 py-3 text-[#1f2148] shadow-[0_14px_34px_rgba(101,83,166,0.18)] backdrop-blur-xl sm:col-span-2 lg:hidden">
+              <span className="text-sm text-[#7a7397]">Сейчас база</span>
               <span className="font-[family-name:var(--font-display)] text-2xl font-semibold">
                 {money(freeHourly)}/час
               </span>
@@ -182,7 +182,7 @@ export function CalculatorApp() {
                   step={field.step}
                   value={String(input[field.key])}
                   onChange={(e) => updateField(field.key, e.target.value)}
-                  className="h-12 rounded-xl border-[#2b3455] bg-[#171b2c] px-3 text-base text-[#f7f9ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] placeholder:text-[#8a94b8] md:text-sm"
+                  className="h-12 rounded-xl border-[#d8d0fa] bg-white/70 px-3 text-base text-[#1f2148] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] placeholder:text-[#746d96] md:text-sm"
                   required
                 />
                 {field.hint ? (
@@ -199,7 +199,7 @@ export function CalculatorApp() {
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-12 rounded-xl border-[#2b3455] bg-[#171b2c] px-3 text-base text-[#f7f9ff] placeholder:text-[#8a94b8] md:text-sm"
+                className="h-12 rounded-xl border-[#d8d0fa] bg-white/70 px-3 text-base text-[#1f2148] placeholder:text-[#746d96] md:text-sm"
                 required
               />
             </div>
@@ -221,53 +221,53 @@ export function CalculatorApp() {
                 type="submit"
                 size="lg"
                 disabled={pending}
-                className="h-12 min-w-56 rounded-full bg-[linear-gradient(90deg,#2bdcff,#8d78ff)] px-6 text-base font-semibold text-[#07101b] shadow-[0_0_34px_rgba(48,217,244,0.35)] hover:brightness-110"
+                className="h-12 min-w-56 rounded-full bg-[linear-gradient(90deg,#7466e8,#e23b9a)] px-6 text-base font-semibold text-white shadow-[0_18px_36px_rgba(116,102,232,0.24)] hover:brightness-105"
               >
                 {pending ? "Открываю оплату…" : `Получить расчёт · ${PRODUCT.priceRub} ₽`}
               </Button>
             </div>
           </form>
 
-          <aside className="relative flex min-h-full flex-col justify-between rounded-b-[1.65rem] border-t border-[#26304f] bg-[#151827] p-5 text-[#f7f9ff] sm:p-7 lg:rounded-bl-none lg:rounded-r-[1.65rem] lg:border-l lg:border-t-0 lg:p-8">
+          <aside className="relative flex min-h-full flex-col justify-between rounded-b-[1.65rem] border-t border-white/55 bg-white/54 p-5 text-[#1f2148] shadow-[inset_1px_0_0_rgba(255,255,255,0.45)] backdrop-blur-xl sm:p-7 lg:rounded-bl-none lg:rounded-r-[1.65rem] lg:border-l lg:border-t-0 lg:p-8">
             <div>
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-sm uppercase tracking-[0.18em] text-[#94a0c3]">Пока бесплатно</p>
-                  <p className="mt-3 font-[family-name:var(--font-display)] text-6xl font-semibold tracking-[-0.04em] text-[#36e4ff] drop-shadow-[0_0_18px_rgba(48,217,244,0.45)] sm:text-7xl">
+                  <p className="text-sm uppercase tracking-[0.18em] text-[#7a7397]">Пока бесплатно</p>
+                  <p className="mt-3 font-[family-name:var(--font-display)] text-6xl font-semibold tracking-[-0.04em] text-[#7466e8] sm:text-7xl">
                     {money(freeHourly)}
                   </p>
-                  <p className="mt-2 text-lg text-[#b8c2df]">за час, ниже уже тесно</p>
+                  <p className="mt-2 text-lg text-[#7a7397]">за час, ниже уже тесно</p>
                 </div>
-                <div className="rounded-full border border-[#2f3a5f] bg-[#111421] px-3 py-1 text-sm text-[#b8c2df]">
+                <div className="rounded-full border border-[#d8d0fa] bg-white/58 px-3 py-1 text-sm text-[#7a7397]">
                   обновляется
                 </div>
               </div>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                <div className="border-t border-[#2f3a5f] pt-4">
-                  <p className="text-sm text-[#94a0c3]">Оплачиваемых часов</p>
+                <div className="border-t border-[#d8d0fa] pt-4">
+                  <p className="text-sm text-[#7a7397]">Оплачиваемых часов</p>
                   <p className="mt-1 text-3xl font-semibold">{preview.billableHours.toFixed(1)}</p>
                 </div>
-                <div className="border-t border-[#2f3a5f] pt-4">
-                  <p className="text-sm text-[#94a0c3]">Длительность услуги</p>
+                <div className="border-t border-[#d8d0fa] pt-4">
+                  <p className="text-sm text-[#7a7397]">Длительность услуги</p>
                   <p className="mt-1 text-3xl font-semibold">{input.serviceMinutes} мин</p>
                 </div>
               </div>
 
-              <div className="mt-8 rounded-2xl border border-[#2f3a5f] bg-[#101321] p-4 text-[#f7f9ff]">
-                <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#36e4ff]">
+              <div className="mt-8 rounded-2xl border border-[#d7c9f8] bg-[#fff6fc]/76 p-4 text-[#1f2148] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_12px_30px_rgba(116,102,232,0.08)]">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#7466e8]">
                   Пример формулировки
                 </p>
-                <p className="mt-2 text-sm leading-6 text-[#d7ddf0]">{preview.storyCaption}</p>
+                <p className="mt-2 text-sm leading-6 text-[#4f4a6d]">{preview.storyCaption}</p>
               </div>
             </div>
 
             <div className="mt-8 space-y-5">
               <div>
-                <p className="text-sm uppercase tracking-[0.18em] text-[#94a0c3]">В расчёте</p>
+                <p className="text-sm uppercase tracking-[0.18em] text-[#7a7397]">В расчёте</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {assumptions.map((item) => (
-                    <span key={item} className="rounded-full border border-[#2f3a5f] bg-[#101321] px-3 py-1 text-sm text-[#d7ddf0]">
+                    <span key={item} className="rounded-full border border-[#d8d0fa] bg-white/54 px-3 py-1 text-sm text-[#4f4a6d]">
                       {item}
                     </span>
                   ))}
@@ -275,10 +275,10 @@ export function CalculatorApp() {
               </div>
 
               <div className="grid gap-2">
-                <p className="text-sm uppercase tracking-[0.18em] text-[#94a0c3]">В полной версии</p>
+                <p className="text-sm uppercase tracking-[0.18em] text-[#7a7397]">В полной версии</p>
                 {paidDeliverables.map((item, index) => (
-                  <div key={item} className="flex items-center gap-3 border-t border-[#2f3a5f] py-3 text-sm text-[#d7ddf0]">
-                    <span className="font-[family-name:var(--font-display)] text-xl text-[#8d78ff]">
+                  <div key={item} className="flex items-center gap-3 border-t border-[#d8d0fa] py-3 text-sm text-[#4f4a6d]">
+                    <span className="font-[family-name:var(--font-display)] text-xl text-[#7466e8]">
                       {index + 1}
                     </span>
                     <span>{item}</span>

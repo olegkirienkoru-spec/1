@@ -49,41 +49,41 @@
 }
 
 :root {
-  --background: #070914;
-  --foreground: #f7f9ff;
-  --card: #121523;
-  --card-foreground: #f7f9ff;
-  --popover: #121523;
-  --popover-foreground: #f7f9ff;
-  --primary: #30d9f4;
-  --primary-foreground: #08101b;
-  --secondary: #1b2034;
-  --secondary-foreground: #f7f9ff;
-  --muted: #1a1f31;
-  --muted-foreground: #9aa4c4;
-  --accent: #8d78ff;
-  --accent-foreground: #f7f9ff;
+  --background: #eee9ff;
+  --foreground: #1f2148;
+  --card: rgb(255 255 255 / 62%);
+  --card-foreground: #1f2148;
+  --popover: #fffaff;
+  --popover-foreground: #1f2148;
+  --primary: #7466e8;
+  --primary-foreground: #ffffff;
+  --secondary: #eee8ff;
+  --secondary-foreground: #1f2148;
+  --muted: #f3efff;
+  --muted-foreground: #5f587e;
+  --accent: #e23b9a;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.65 0.2 25);
-  --border: rgb(92 111 166 / 28%);
-  --input: rgb(92 111 166 / 34%);
-  --ring: #30d9f4;
+  --border: rgb(116 102 232 / 18%);
+  --input: rgb(116 102 232 / 22%);
+  --ring: #7466e8;
   --radius: 0.75rem;
-  --panel: #121523;
-  --muted-copy: #9aa4c4;
-  --accent-bright: #30d9f4;
-  --chart-1: #30d9f4;
-  --chart-2: #8d78ff;
-  --chart-3: #42f2c2;
-  --chart-4: #39405d;
-  --chart-5: #1a1f31;
-  --sidebar: #121523;
-  --sidebar-foreground: #f7f9ff;
-  --sidebar-primary: #30d9f4;
-  --sidebar-primary-foreground: #08101b;
-  --sidebar-accent: #1b2034;
-  --sidebar-accent-foreground: #f7f9ff;
-  --sidebar-border: rgb(92 111 166 / 24%);
-  --sidebar-ring: #30d9f4;
+  --panel: rgb(255 255 255 / 58%);
+  --muted-copy: #5f587e;
+  --accent-bright: #6757d8;
+  --chart-1: #7466e8;
+  --chart-2: #e23b9a;
+  --chart-3: #9d8df6;
+  --chart-4: #d7cdf8;
+  --chart-5: #f3efff;
+  --sidebar: rgb(255 255 255 / 62%);
+  --sidebar-foreground: #1f2148;
+  --sidebar-primary: #7466e8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eee8ff;
+  --sidebar-accent-foreground: #1f2148;
+  --sidebar-border: rgb(116 102 232 / 18%);
+  --sidebar-ring: #7466e8;
 }
 
 @layer base {
@@ -93,9 +93,9 @@
   body {
     @apply bg-background text-foreground;
     background-image:
-      radial-gradient(ellipse 70% 55% at 82% 0%, rgba(27, 204, 218, 0.2), transparent 58%),
-      radial-gradient(ellipse 45% 35% at 10% 12%, rgba(141, 120, 255, 0.16), transparent 62%),
-      linear-gradient(180deg, #080a14 0%, #070914 48%, #050611 100%);
+      radial-gradient(ellipse 55% 52% at 78% 12%, rgba(226, 59, 154, 0.24), transparent 60%),
+      radial-gradient(ellipse 58% 48% at 4% 88%, rgba(116, 102, 232, 0.28), transparent 58%),
+      linear-gradient(135deg, #f8f6ff 0%, #eee9ff 48%, #f6d9ef 100%);
     background-attachment: fixed;
     min-height: 100vh;
   }
