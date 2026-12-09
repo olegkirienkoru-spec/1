@@ -49,41 +49,41 @@
 }
 
 :root {
-  --background: #f6efe4;
-  --foreground: #241304;
-  --card: #fffaf2;
-  --card-foreground: #241304;
-  --popover: #fffaf2;
-  --popover-foreground: #241304;
-  --primary: #b9564b;
-  --primary-foreground: #fffaf2;
-  --secondary: #eadcc9;
-  --secondary-foreground: #241304;
-  --muted: #efe3d2;
-  --muted-foreground: #745e4c;
-  --accent: #d7eee7;
-  --accent-foreground: #0f3934;
+  --background: #070914;
+  --foreground: #f7f9ff;
+  --card: #121523;
+  --card-foreground: #f7f9ff;
+  --popover: #121523;
+  --popover-foreground: #f7f9ff;
+  --primary: #30d9f4;
+  --primary-foreground: #08101b;
+  --secondary: #1b2034;
+  --secondary-foreground: #f7f9ff;
+  --muted: #1a1f31;
+  --muted-foreground: #9aa4c4;
+  --accent: #8d78ff;
+  --accent-foreground: #f7f9ff;
   --destructive: oklch(0.65 0.2 25);
-  --border: rgb(36 19 4 / 14%);
-  --input: rgb(36 19 4 / 18%);
-  --ring: #b9564b;
+  --border: rgb(92 111 166 / 28%);
+  --input: rgb(92 111 166 / 34%);
+  --ring: #30d9f4;
   --radius: 0.75rem;
-  --panel: #fffaf2;
-  --muted-copy: #745e4c;
-  --accent-bright: #007b85;
-  --chart-1: #007b85;
-  --chart-2: #b9564b;
-  --chart-3: #d7a24f;
-  --chart-4: #cbb8a3;
-  --chart-5: #efe3d2;
-  --sidebar: #fffaf2;
-  --sidebar-foreground: #241304;
-  --sidebar-primary: #b9564b;
-  --sidebar-primary-foreground: #fffaf2;
-  --sidebar-accent: #eadcc9;
-  --sidebar-accent-foreground: #241304;
-  --sidebar-border: rgb(36 19 4 / 12%);
-  --sidebar-ring: #b9564b;
+  --panel: #121523;
+  --muted-copy: #9aa4c4;
+  --accent-bright: #30d9f4;
+  --chart-1: #30d9f4;
+  --chart-2: #8d78ff;
+  --chart-3: #42f2c2;
+  --chart-4: #39405d;
+  --chart-5: #1a1f31;
+  --sidebar: #121523;
+  --sidebar-foreground: #f7f9ff;
+  --sidebar-primary: #30d9f4;
+  --sidebar-primary-foreground: #08101b;
+  --sidebar-accent: #1b2034;
+  --sidebar-accent-foreground: #f7f9ff;
+  --sidebar-border: rgb(92 111 166 / 24%);
+  --sidebar-ring: #30d9f4;
 }
 
 @layer base {
@@ -93,11 +93,9 @@
   body {
     @apply bg-background text-foreground;
     background-image:
-      linear-gradient(rgba(36, 19, 4, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(36, 19, 4, 0.035) 1px, transparent 1px),
-      radial-gradient(ellipse 42% 38% at 85% 4%, rgba(0, 123, 133, 0.12), transparent 55%),
-      radial-gradient(ellipse 38% 30% at 8% 10%, rgba(185, 86, 75, 0.12), transparent 58%);
-    background-size: 32px 32px, 32px 32px, auto, auto;
+      radial-gradient(ellipse 70% 55% at 82% 0%, rgba(27, 204, 218, 0.2), transparent 58%),
+      radial-gradient(ellipse 45% 35% at 10% 12%, rgba(141, 120, 255, 0.16), transparent 62%),
+      linear-gradient(180deg, #080a14 0%, #070914 48%, #050611 100%);
     background-attachment: fixed;
     min-height: 100vh;
   }
