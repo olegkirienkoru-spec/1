@@ -1,11 +1,21 @@
 import { NextResponse } from "next/server";
 
 import { verifyAccessToken } from "@/lib/access-token";
+import { rejectCrossSiteMutation } from "@/lib/csrf";
 import { buildPricePdf } from "@/lib/pdf";
 
-export async function GET(request: Request) {
-  const url = new URL(request.url);
-  const token = url.searchParams.get("token") || "";
+export async function POST(request: Request) {
+  const blocked = rejectCrossSiteMutation(request);
+  if (blocked) return blocked;
+
+  let body: Record<string, string>;
+  try {
+    body = (await request.json()) as Record<string, string>;
+  } catch {
+    return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
+  }
+
+  const token = String(body.token || "");
   const payload = verifyAccessToken(token);
   if (!payload) {
     return NextResponse.json({ error: "Нет доступа" }, { status: 401 });

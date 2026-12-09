@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { createShpToken } from "@/lib/access-token";
+import { canIssueTokens, createCheckoutToken } from "@/lib/access-token";
 import { getRobokassaConfig, PRODUCT } from "@/lib/config";
 import { rejectCrossSiteMutation } from "@/lib/csrf";
 import { createPaymentFormFields } from "@/lib/robokassa";
@@ -28,25 +28,18 @@ export async function POST(request: Request) {
 
   const invId = nextInvId();
   const { email, input } = parsed.data;
-  const token = createShpToken({
-    v: 1,
-    email,
-    input,
-    invId,
-  });
-
   const config = getRobokassaConfig();
 
-  if (!config.configured) {
+  if (!config.configured || !canIssueTokens()) {
     return NextResponse.json({
-      mode: "mock" as const,
-      sample: true,
+      mode: "unavailable" as const,
       message:
-        "Робокасса ещё не подключена — тестовая выдача без оплаты. Добавьте секреты магазина для боевых платежей.",
-      redirectUrl: `/success?token=${encodeURIComponent(token)}&sample=1`,
+        "Оплата пока выключена. Вернитесь позже или напишите владельцу сайта.",
       amount: PRODUCT.priceRub,
-    });
+    }, { status: 503 });
   }
+
+  const token = createCheckoutToken({ email, input, invId });
 
   const form = createPaymentFormFields({
     invId,
